@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0369a1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="Portal Uji Coba (Validitas & Reliabilitas) 4 Kuesioner Evaluasi Program PMT Pangan Lokal di UPTD Puskesmas Mensiku, Kabupaten Sintang." />
+  <title>Portal Uji Coba PMT Pangan Lokal — UPTD Puskesmas Mensiku</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root { --primary:#0369a1; --primary-dark:#0c4a6e; --bg:#f0f9ff; --surface:#ffffff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --radius:16px; --shadow:0 4px 16px rgba(15,23,42,.06); --safe-bottom:env(safe-area-inset-bottom,0px); }
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    html,body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; line-height:1.5; }
+    body { padding-bottom:calc(82px + var(--safe-bottom)); }
+    #offline-banner { display:none; background:#b91c1c; color:#fff; text-align:center; padding:8px 14px; font-size:13px; font-weight:600; }
+    body.is-offline #offline-banner { display:block; }
+    .hero { background:linear-gradient(145deg,#0284c7 0%,#0369a1 55%,#0c4a6e 100%); color:#fff; padding:20px 16px 26px; border-bottom-left-radius:24px; border-bottom-right-radius:24px; box-shadow:0 8px 24px rgba(3,105,161,.25); }
+    .hero-inner { max-width:680px; margin:0 auto; }
+    .hero-top { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+    .hero-logo { width:52px; height:52px; border-radius:14px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28); display:flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden; }
+    .hero-logo svg { width:52px; height:52px; display:block; }
+    .hero-org { font-size:12px; text-transform:uppercase; letter-spacing:.5px; opacity:.94; font-weight:700; color:#bae6fd; }
+    .hero h1 { margin:2px 0 0; font-size:19px; line-height:1.25; font-weight:800; }
+    .hero-desc { margin:8px 0 14px; font-size:13.5px; color:#e0f2fe; }
+    .hero-badges { display:flex; flex-wrap:wrap; gap:8px; }
+    .badge { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; padding:5px 10px; border-radius:999px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.24); color:#fff; }
+    .install-bar { max-width:680px; margin:14px auto 0; padding:0 16px; display:none; }
+    .install-bar.show { display:block; }
+    .install-card { background:#e0f2fe; border:1px solid #7dd3fc; border-radius:14px; padding:12px 14px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .install-card-text { font-size:13px; color:#0c4a6e; }
+    .install-card-text strong { display:block; font-size:13.5px; }
+    .btn-install { background:var(--primary); color:#fff; border:none; border-radius:10px; padding:9px 14px; font-size:13px; font-weight:700; cursor:pointer; white-space:nowrap; flex-shrink:0; }
+    .container { max-width:680px; margin:0 auto; padding:16px; }
+    .tab-panel { display:none; animation:fadeIn .18s ease-out; }
+    .tab-panel.active { display:block; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
+    .sample-box { background:#fff; border-radius:var(--radius); padding:16px; margin-bottom:16px; box-shadow:var(--shadow); border:1px solid #bae6fd; }
+    .sample-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+    .sample-head h2 { margin:0; font-size:15px; font-weight:800; color:var(--primary-dark); }
+    .sample-head-right { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .sample-total { font-size:12px; font-weight:800; color:#fff; background:var(--primary); padding:4px 10px; border-radius:999px; }
+    .btn-refresh { background:#e0f2fe; color:#0c4a6e; border:1px solid #bae6fd; border-radius:999px; padding:4px 10px; font-size:12px; font-weight:700; cursor:pointer; }
+    .btn-refresh:active { background:#bae6fd; }
+    .sample-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:10px; }
+    .sample-item { background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:10px 12px; }
+    .sample-item-label { font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; }
+    .sample-item-row { display:flex; align-items:baseline; justify-content:space-between; gap:6px; margin:3px 0 4px; }
+    .sample-item-val { font-size:20px; font-weight:800; color:var(--primary); line-height:1.1; }
+    .sample-item-target { font-size:12px; font-weight:700; color:#475569; }
+    .prog-track { height:7px; background:#e2e8f0; border-radius:999px; overflow:hidden; margin-bottom:5px; }
+    .prog-fill { height:100%; width:0%; border-radius:999px; background:var(--bar-color,#0369a1); transition:width .4s ease; }
+    .sample-item-note { font-size:11.5px; color:#64748b; }
+    .sample-meta-bar { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:11.5px; color:#475569; margin-bottom:8px; }
+    .live-dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#94a3b8; margin-right:5px; vertical-align:middle; }
+    .live-dot.ok { background:#16a34a; }
+    .sample-foot { font-size:12px; color:#475569; background:#e0f2fe; border-radius:10px; padding:8px 10px; }
+    .sample-foot strong { color:#0c4a6e; }
+    .section-title { font-size:14px; font-weight:800; text-transform:uppercase; letter-spacing:.4px; color:var(--muted); margin:6px 0 12px; }
+    .form-card { background:var(--surface); border-radius:var(--radius); padding:16px; margin-bottom:14px; box-shadow:var(--shadow); border:1px solid var(--border); position:relative; overflow:hidden; }
+    .form-card::before { content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:var(--accent,var(--primary)); }
+    .card-header { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; margin-bottom:8px; flex-wrap:wrap; }
+    .card-pill { display:inline-block; font-size:11.5px; font-weight:800; padding:3px 10px; border-radius:999px; color:#fff; background:var(--accent,var(--primary)); letter-spacing:.3px; }
+    .card-count { font-size:12px; font-weight:700; color:#0c4a6e; background:#e0f2fe; border:1px solid #bae6fd; padding:3px 9px; border-radius:999px; white-space:nowrap; }
+    .card-title { margin:0 0 6px; font-size:17px; font-weight:800; color:var(--text); }
+    .card-desc { margin:0 0 10px; font-size:13.5px; color:var(--muted); }
+    .card-meta { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
+    .meta-tag { font-size:12px; font-weight:600; color:#334155; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:3px 8px; }
+    .card-actions { display:grid; grid-template-columns:1fr auto auto; gap:8px; }
+    .btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:6px; background:var(--accent,var(--primary)); color:#fff; text-decoration:none; font-weight:700; font-size:14px; padding:12px 14px; border-radius:12px; border:none; cursor:pointer; transition:filter .15s; }
+    .btn-primary:active { filter:brightness(.92); transform:scale(.99); }
+    .btn-secondary { display:inline-flex; align-items:center; justify-content:center; gap:5px; background:#f1f5f9; color:#0f172a; border:1px solid #cbd5e1; font-weight:700; font-size:13px; padding:11px 12px; border-radius:12px; cursor:pointer; }
+    .btn-secondary:active { background:#e2e8f0; }
+    .info-card { background:var(--surface); border-radius:var(--radius); padding:16px; margin-bottom:14px; box-shadow:var(--shadow); border:1px solid var(--border); }
+    .info-card h2 { margin:0 0 10px; font-size:16px; font-weight:800; color:var(--primary-dark); }
+    .info-card p { margin:0 0 8px; font-size:13.5px; color:var(--muted); }
+    .likert-list { display:grid; gap:8px; margin-top:8px; }
+    .likert-row { display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:10px; background:#f8fafc; border:1px solid #e2e8f0; font-size:13.5px; font-weight:600; }
+    .likert-num { width:28px; height:28px; border-radius:8px; color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .step-list { margin:0; padding-left:18px; font-size:13.5px; color:var(--muted); }
+    .step-list li { margin-bottom:8px; }
+    .step-list strong { color:var(--text); }
+    .data-table { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:8px; }
+    .data-table th,.data-table td { border:1px solid #e2e8f0; padding:7px 8px; text-align:left; }
+    .data-table th { background:#e0f2fe; color:#0c4a6e; font-weight:800; }
+    .contact-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+    .btn-wa { display:inline-flex; align-items:center; justify-content:center; gap:6px; background:#15803d; color:#fff; text-decoration:none; font-weight:700; font-size:13.5px; padding:12px 10px; border-radius:12px; }
+    .btn-mail { display:inline-flex; align-items:center; justify-content:center; gap:6px; background:#0369a1; color:#fff; text-decoration:none; font-weight:700; font-size:13.5px; padding:12px 10px; border-radius:12px; }
+    .bottom-nav { position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid var(--border); box-shadow:0 -4px 16px rgba(15,23,42,.06); padding:6px 8px calc(6px + var(--safe-bottom)); z-index:40; }
+    .bottom-nav-inner { max-width:680px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+    .nav-btn { background:transparent; border:none; border-radius:12px; padding:7px 6px; display:flex; flex-direction:column; align-items:center; gap:3px; color:#64748b; font-size:12px; font-weight:700; cursor:pointer; }
+    .nav-btn svg { width:22px; height:22px; }
+    .nav-btn.active { color:var(--primary); background:#e0f2fe; }
+    .modal-backdrop { position:fixed; inset:0; background:rgba(15,23,42,.62); display:none; align-items:center; justify-content:center; padding:18px; z-index:60; }
+    .modal-backdrop.open { display:flex; }
+    .modal-box { background:#fff; width:100%; max-width:360px; border-radius:20px; padding:20px; text-align:center; box-shadow:0 20px 50px rgba(0,0,0,.25); }
+    .modal-box h3 { margin:0 0 4px; font-size:16.5px; color:var(--text); }
+    .modal-sub { margin:0 0 14px; font-size:13px; color:var(--muted); }
+    .qr-wrap { background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:14px; display:inline-flex; align-items:center; justify-content:center; min-width:230px; min-height:230px; margin-bottom:14px; }
+    .qr-wrap img { width:210px; height:210px; display:block; }
+    .modal-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    #toast { position:fixed; left:50%; bottom:calc(84px + var(--safe-bottom)); transform:translateX(-50%) translateY(14px); background:#0f172a; color:#fff; padding:10px 16px; border-radius:999px; font-size:13px; font-weight:600; opacity:0; pointer-events:none; transition:opacity .2s,transform .2s; z-index:70; white-space:nowrap; max-width:92vw; overflow:hidden; text-overflow:ellipsis; }
+    #toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+    footer { text-align:center; font-size:12px; color:#64748b; padding:10px 16px 6px; }
+    @media (max-width:420px) { .sample-grid { grid-template-columns:1fr; } .card-actions { grid-template-columns:1fr 1fr; } .card-actions .btn-primary { grid-column:1 / -1; } .contact-actions { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div id="offline-banner">Anda sedang offline. Panduan uji coba tetap bisa dibaca, namun internet diperlukan untuk mengirim Google Form.</div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div class="hero-logo" aria-label="Logo Portal Uji Coba PMT Puskesmas Mensiku"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="36" fill="#0369a1"/><circle cx="96" cy="96" r="78" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="4"/><rect x="88" y="34" width="16" height="42" rx="4" fill="#fff"/><rect x="75" y="47" width="42" height="16" rx="4" fill="#fff"/><text x="96" y="116" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="38" font-weight="800" fill="#fff">PMT</text><text x="96" y="144" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#bae6fd">MENSIKU</text></svg></div>
+        <div>
+          <div class="hero-org">UJI COBA (TRY OUT) • UPTD PUSKESMAS MENSIKU</div>
+          <h1>Portal Uji Coba Kuesioner PMT Pangan Lokal</h1>
+        </div>
+      </div>
+      <p class="hero-desc">Khusus Uji Validitas, Reliabilitas, &amp; Keterbacaan Instrumen Kuesioner A–D di wilayah kerja <strong>UPTD Puskesmas Mensiku</strong> (di luar lokasi penelitian utama Puskesmas Jelimpau).</p>
+      <div class="hero-badges">
+        <span class="badge">✓ Lokasi: Puskesmas Mensiku</span>
+        <span class="badge">✓ Target: 20–30 / Kuesioner</span>
+        <span class="badge">✓ Tanpa Nama, NIK &amp; Email</span>
+      </div>
+    </div>
+  </header>
+  <div id="install-bar" class="install-bar">
+    <div class="install-card">
+      <div class="install-card-text"><strong>Pasang Portal Uji Coba di Android</strong>Akses cepat semua kuesioner uji coba Puskesmas Mensiku.</div>
+      <button id="btn-install" class="btn-install" type="button">Pasang App</button>
+    </div>
+  </div>
+  <main class="container">
+    <section id="tab-kuesioner" class="tab-panel active" aria-label="Daftar Kuesioner Uji Coba">
+      <div class="sample-box">
+        <div class="sample-head">
+          <h2>Progres Responden Uji Coba (Puskesmas Mensiku)</h2>
+          <div class="sample-head-right">
+            <span id="total-pill" class="sample-total">Terisi: ... / 80–120 Org</span>
+            <button class="btn-refresh" type="button" onclick="loadStats(true)">↻ Perbarui</button>
+          </div>
+        </div>
+        <div class="sample-meta-bar">
+          <span><span id="live-dot" class="live-dot"></span><span id="stats-status">Memuat jumlah responden...</span></span>
+          <span id="stats-time"></span>
+        </div>
+        <div class="sample-grid">
+          <div class="sample-item">
+            <div class="sample-item-label">Kuesioner A • Polindes</div>
+            <div class="sample-item-row"><span id="cnt-A" class="sample-item-val">0</span><span class="sample-item-target">/ 20–30 org</span></div>
+            <div class="prog-track"><div id="bar-A" class="prog-fill" style="--bar-color:#0f766e;"></div></div>
+            <div class="sample-item-note">Atau seluruh petugas tersedia bila &lt; 20</div>
+          </div>
+          <div class="sample-item">
+            <div class="sample-item-label">Kuesioner B • Juru Masak</div>
+            <div class="sample-item-row"><span id="cnt-B" class="sample-item-val">0</span><span class="sample-item-target">/ 20–30 org</span></div>
+            <div class="prog-track"><div id="bar-B" class="prog-fill" style="--bar-color:#b45309;"></div></div>
+            <div class="sample-item-note">Juru masak PMT di Puskesmas Mensiku</div>
+          </div>
+          <div class="sample-item">
+            <div class="sample-item-label">Kuesioner C • Ibu Hamil KEK</div>
+            <div class="sample-item-row"><span id="cnt-C" class="sample-item-val">0</span><span class="sample-item-target">/ 20–30 org</span></div>
+            <div class="prog-track"><div id="bar-C" class="prog-fill" style="--bar-color:#be123c;"></div></div>
+            <div class="sample-item-note">Atau seluruh sasaran tersedia bila &lt; 20</div>
+          </div>
+          <div class="sample-item">
+            <div class="sample-item-label">Kuesioner D • Ibu Bayi/Balita</div>
+            <div class="sample-item-row"><span id="cnt-D" class="sample-item-val">0</span><span class="sample-item-target">/ 20–30 org</span></div>
+            <div class="prog-track"><div id="bar-D" class="prog-fill" style="--bar-color:#1d4ed8;"></div></div>
+            <div class="sample-item-note">Ibu bayi/balita penerima PMT Anak</div>
+          </div>
+        </div>
+        <div class="sample-foot"><strong>Acuan Proposal (BAB III G.1):</strong> Uji keterbacaan 3–5 org/kelompok • Validitas Pearson <code>r &gt; 0,444</code> (n=20) / <code>0,361</code> (n=30) • Cronbach's <code>&alpha; &ge; 0,70</code>.</div>
+      </div>
+
+      <div class="section-title">Pilih Kuesioner Uji Coba (A – D)</div>
+      <article class="form-card" style="--accent:#0f766e;">
+        <div class="card-header"><span class="card-pill">UJI COBA A</span><span id="badge-A" class="card-count">Terisi: 0 / 20–30 Org</span></div>
+        <h2 class="card-title">Petugas Polindes / Bidan Desa</h2>
+        <p class="card-desc">Uji validitas &amp; reliabilitas 14 butir Input/Anggaran, Process, dan Output pada petugas polindes UPTD Puskesmas Mensiku.</p>
+        <div class="card-meta"><span class="meta-tag">Kode: MA01–MA30</span><span class="meta-tag">14 Butir Likert + Keterbacaan</span><span class="meta-tag">±10 Menit</span></div>
+        <div class="card-actions"><a class="btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeT8L2h-vRHEE_5OacYV9vU7qCuoo8CCJoGJbhzB4bx1CTmuQ/viewform" target="_blank" rel="noopener">Buka Uji Coba A →</a><button class="btn-secondary" type="button" onclick="openQR('A')">QR</button><button class="btn-secondary" type="button" onclick="copyLink('A')">Salin</button></div>
+      </article>
+      <article class="form-card" style="--accent:#b45309;">
+        <div class="card-header"><span class="card-pill">UJI COBA B</span><span id="badge-B" class="card-count">Terisi: 0 / 20–30 Org</span></div>
+        <h2 class="card-title">Juru Masak PMT</h2>
+        <p class="card-desc">Uji validitas &amp; reliabilitas 13 butir bahan pangan lokal, anggaran/upah, higiene keamanan pangan, dan output pengolahan PMT.</p>
+        <div class="card-meta"><span class="meta-tag">Kode: MB01–MB30</span><span class="meta-tag">13 Butir Likert + Keterbacaan</span><span class="meta-tag">±10 Menit</span></div>
+        <div class="card-actions"><a class="btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfe4Q_rbk5qMYCDvcFmgET1o3lwrE4CrY-7vqOnb5Q-BSIPsw/viewform" target="_blank" rel="noopener">Buka Uji Coba B →</a><button class="btn-secondary" type="button" onclick="openQR('B')">QR</button><button class="btn-secondary" type="button" onclick="copyLink('B')">Salin</button></div>
+      </article>
+      <article class="form-card" style="--accent:#be123c;">
+        <div class="card-header"><span class="card-pill">UJI COBA C</span><span id="badge-C" class="card-count">Terisi: 0 / 20–30 Org</span></div>
+        <h2 class="card-title">Ibu Hamil KEK</h2>
+        <p class="card-desc">Uji validitas &amp; reliabilitas 12 butir Input, Process, Ketepatan Konsumsi, dan Output pada Ibu Hamil KEK di Puskesmas Mensiku.</p>
+        <div class="card-meta"><span class="meta-tag">Kode: MC01–MC30</span><span class="meta-tag">12 Butir Likert + Keterbacaan</span><span class="meta-tag">±10 Menit</span></div>
+        <div class="card-actions"><a class="btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdsUzFPDdAdczqXY0Cfu8jEyGQ038KCo3JzPz_NZD2aUZq6qg/viewform" target="_blank" rel="noopener">Buka Uji Coba C →</a><button class="btn-secondary" type="button" onclick="openQR('C')">QR</button><button class="btn-secondary" type="button" onclick="copyLink('C')">Salin</button></div>
+      </article>
+      <article class="form-card" style="--accent:#1d4ed8;">
+        <div class="card-header"><span class="card-pill">UJI COBA D</span><span id="badge-D" class="card-count">Terisi: 0 / 20–30 Org</span></div>
+        <h2 class="card-title">Ibu yang Memiliki Bayi / Balita (PMT Anak)</h2>
+        <p class="card-desc">Uji validitas &amp; reliabilitas 12 butir Input, Process, Ketepatan Konsumsi, dan Output pada Ibu Balita penerima PMT di Puskesmas Mensiku.</p>
+        <div class="card-meta"><span class="meta-tag">Kode: MD01–MD30</span><span class="meta-tag">12 Butir Likert + Keterbacaan</span><span class="meta-tag">±10 Menit</span></div>
+        <div class="card-actions"><a class="btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSe63MZnV5l9MFCHCFxICANcO5Q5Pq5ggnX9Ltz4iNFy7ff6UQ/viewform" target="_blank" rel="noopener">Buka Uji Coba D →</a><button class="btn-secondary" type="button" onclick="openQR('D')">QR</button><button class="btn-secondary" type="button" onclick="copyLink('D')">Salin</button></div>
+      </article>
+    </section>
+    <section id="tab-panduan" class="tab-panel" aria-label="Panduan Uji Coba">
+      <div class="info-card">
+        <h2>Rincian Sampel &amp; Kriteria Uji Validitas–Reliabilitas</h2>
+        <p>Mengacu pada BAB III subbab G.1 Proposal Tesis, uji coba dilaksanakan di <strong>UPTD Puskesmas Mensiku</strong> (di luar wilayah penelitian utama Puskesmas Jelimpau):</p>
+        <table class="data-table">
+          <thead><tr><th>Kuesioner</th><th>Kelompok Responden</th><th>Target Sampel</th><th>Kode</th></tr></thead>
+          <tbody>
+            <tr><td><strong>A</strong> (14 butir)</td><td>Petugas Polindes</td><td>20–30 org*</td><td>MA01–MA30</td></tr>
+            <tr><td><strong>B</strong> (13 butir)</td><td>Juru Masak PMT</td><td>20–30 org</td><td>MB01–MB30</td></tr>
+            <tr><td><strong>C</strong> (12 butir)</td><td>Ibu Hamil KEK</td><td>20–30 org*</td><td>MC01–MC30</td></tr>
+            <tr><td><strong>D</strong> (12 butir)</td><td>Ibu Bayi / Balita</td><td>20–30 org</td><td>MD01–MD30</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:8px;font-size:12.5px;"><em>*) Bila populasi tersedia di Puskesmas Mensiku &lt; 20 orang (mis. petugas polindes atau ibu hamil KEK), uji coba tetap dilakukan pada seluruh responden yang tersedia dan keterbatasan tersebut dilaporkan.</em></p>
+      </div>
+      <div class="info-card">
+        <h2>Arti Pilihan Jawaban (Skala Likert 1–5)</h2>
+        <div class="likert-list">
+          <div class="likert-row"><span class="likert-num" style="background:#dc2626;">1</span><span>Sangat Tidak Setuju (STS)</span></div>
+          <div class="likert-row"><span class="likert-num" style="background:#ea580c;">2</span><span>Tidak Setuju (TS)</span></div>
+          <div class="likert-row"><span class="likert-num" style="background:#64748b;">3</span><span>Netral (N) / Ragu-ragu</span></div>
+          <div class="likert-row"><span class="likert-num" style="background:#0d9488;">4</span><span>Setuju (S)</span></div>
+          <div class="likert-row"><span class="likert-num" style="background:#15803d;">5</span><span>Sangat Setuju (SS)</span></div>
+        </div>
+      </div>
+      <div class="info-card">
+        <h2>Prosedur Pelaksanaan Uji Coba</h2>
+        <ol class="step-list">
+          <li><strong>Uji Keterbacaan Awal:</strong> 3–5 calon responden per kelompok diminta membaca pernyataan dan menuliskan bagian yang kurang jelas pada kolom saran di akhir kuesioner.</li>
+          <li><strong>Pemisahan Sampel:</strong> Responden uji coba di UPTD Puskesmas Mensiku <strong>tidak diikutsertakan</strong> sebagai responden penelitian utama di UPTD Puskesmas Jelimpau.</li>
+          <li><strong>Standar Validitas &amp; Reliabilitas:</strong> Valid bila korelasi Pearson <code>r hitung &gt; r tabel</code> (&alpha; = 0,05: <code>0,444</code> untuk n = 20; <code>0,361</code> untuk n = 30). Reliabel bila Cronbach's alpha <code>&alpha; &ge; 0,70</code>.</li>
+          <li><strong>Kerahasiaan:</strong> Tanpa Nama, NIK, dan pengumpulan email dinonaktifkan.</li>
+        </ol>
+      </div>
+    </section>
+    <section id="tab-kontak" class="tab-panel" aria-label="Kontak Peneliti">
+      <div class="info-card">
+        <h2>Peneliti Utama</h2>
+        <p><strong>Ahmad Mudasir</strong> (NIM 251530004)<br />Program Studi S2 Magister Kesehatan Masyarakat, FIKP, Universitas Muhammadiyah Pontianak</p>
+        <p>HP / WhatsApp: <strong>+62 815-2164-8509</strong><br />Email: <strong>mudasirahmad1982@gmail.com</strong></p>
+        <div class="contact-actions">
+          <a class="btn-wa" href="https://wa.me/6281521648509?text=Halo%20Pak%20Ahmad%20Mudasir%2C%20terkait%20Uji%20Coba%20Kuesioner%20PMT%20di%20Puskesmas%20Mensiku." target="_blank" rel="noopener">Chat WhatsApp</a>
+          <a class="btn-mail" href="mailto:mudasirahmad1982@gmail.com?subject=Uji%20Coba%20Kuesioner%20PMT%20Puskesmas%20Mensiku">Kirim Email</a>
+        </div>
+      </div>
+      <div class="info-card">
+        <h2>Komisi Etik Penelitian Kesehatan (KEPK)</h2>
+        <p><strong>KEPK Poltekkes Kemenkes Pontianak</strong><br />Jl. 28 Oktober, Siantan Hulu, Pontianak<br />Telp: <strong>(0561) 882632</strong> • Email: <strong>kepkpoltekkes.pontianak@gmail.com</strong></p>
+      </div>
+      <div class="info-card">
+        <h2>Portal Penelitian Lainnya</h2>
+        <p>Akses cepat ke portal penelitian utama dan uji coba puskesmas lain:</p>
+        <div style="display:grid;gap:8px;">
+          <a class="btn-primary" style="width:100%;--accent:#0f766e;" href="https://wildamari23-png.github.io/pmt-jelimpau-portal/" target="_blank" rel="noopener">Portal Penelitian Utama (Puskesmas Jelimpau) →</a>
+          <a class="btn-primary" style="width:100%;--accent:#3730a3;" href="https://wildamari23-png.github.io/ujicoba-pmt-pandan/" target="_blank" rel="noopener">Portal Uji Coba (Puskesmas Pandan) →</a>
+        </div>
+      </div>
+    </section>
+    <footer>Uji Coba Instrumen Evaluasi PMT Pangan Lokal (Model CIPP) • UPTD Puskesmas Mensiku • 2027</footer>
+  </main>
+  <nav class="bottom-nav" aria-label="Navigasi Utama">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" type="button" data-tab="kuesioner" onclick="switchTab('kuesioner', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6"/></svg>
+        <span>Uji Coba</span>
+      </button>
+      <button class="nav-btn" type="button" data-tab="panduan" onclick="switchTab('panduan', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Sampel &amp; Panduan</span>
+      </button>
+      <button class="nav-btn" type="button" data-tab="kontak" onclick="switchTab('kontak', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>Kontak</span>
+      </button>
+    </div>
+  </nav>
+  <div id="qr-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="qr-title" onclick="if(event.target===this) closeQR()">
+    <div class="modal-box">
+      <h3 id="qr-title">Kode QR Uji Coba</h3>
+      <p id="qr-sub" class="modal-sub">Pindai dengan kamera HP Android</p>
+      <div class="qr-wrap"><img id="qr-img" src="" alt="Kode QR Google Form Uji Coba" /></div>
+      <div class="modal-actions"><a id="qr-open-btn" class="btn-primary" href="#" target="_blank" rel="noopener">Buka Form</a><button class="btn-secondary" type="button" onclick="closeQR()">Tutup</button></div>
+    </div>
+  </div>
+  <div id="toast" role="status" aria-live="polite">Info</div>
+  <script>
+    const STATS_API_URL = 'https://script.google.com/macros/s/AKfycbxyud83nPTD_ZIsojclqtPF-rqsneuYTICM-uK6yWirnZHWIe5oEBjjUTE5aRXIirCIHg/exec';
+    const FORMS = {
+      A: { title:'[UJI COBA] Kuesioner A — Petugas Polindes', sub:'Puskesmas Mensiku • Target 20–30 Org (MA01–MA30)', url:'https://docs.google.com/forms/d/e/1FAIpQLSeT8L2h-vRHEE_5OacYV9vU7qCuoo8CCJoGJbhzB4bx1CTmuQ/viewform' },
+      B: { title:'[UJI COBA] Kuesioner B — Juru Masak PMT', sub:'Puskesmas Mensiku • Target 20–30 Org (MB01–MB30)', url:'https://docs.google.com/forms/d/e/1FAIpQLSfe4Q_rbk5qMYCDvcFmgET1o3lwrE4CrY-7vqOnb5Q-BSIPsw/viewform' },
+      C: { title:'[UJI COBA] Kuesioner C — Ibu Hamil KEK', sub:'Puskesmas Mensiku • Target 20–30 Org (MC01–MC30)', url:'https://docs.google.com/forms/d/e/1FAIpQLSdsUzFPDdAdczqXY0Cfu8jEyGQ038KCo3JzPz_NZD2aUZq6qg/viewform' },
+      D: { title:'[UJI COBA] Kuesioner D — Ibu Bayi/Balita', sub:'Puskesmas Mensiku • Target 20–30 Org (MD01–MD30)', url:'https://docs.google.com/forms/d/e/1FAIpQLSe63MZnV5l9MFCHCFxICANcO5Q5Pq5ggnX9Ltz4iNFy7ff6UQ/viewform' }
+    };
+    function renderStats(data) {
+      if (!data || !data.mensiku) {
+        document.getElementById('stats-status').textContent = 'Menunggu pembaruan API Live Mensiku';
+        document.getElementById('total-pill').textContent = 'Terisi: 0 / 80–120 Org';
+        return;
+      }
+      const g = data.mensiku;
+      document.getElementById('total-pill').textContent = 'Terisi: ' + g.totalSetuju + ' / 80–120 Org';
+      ['A','B','C','D'].forEach((k) => {
+        const st = g[k] || { setuju:0, total:0, menolak:0 };
+        const n = st.setuju;
+        const pct = Math.min(100, Math.round((n / 20) * 100));
+        document.getElementById('cnt-' + k).textContent = n;
+        document.getElementById('bar-' + k).style.width = pct + '%';
+        document.getElementById('badge-' + k).textContent = 'Terisi: ' + n + ' / 20–30 Org';
+      });
+      document.getElementById('live-dot').classList.add('ok');
+      document.getElementById('stats-status').textContent = 'Data live terhubung' + (g.totalMenolak > 0 ? ' (' + g.totalMenolak + ' menolak)' : '');
+      document.getElementById('stats-time').textContent = data.updatedAt ? ('Update: ' + data.updatedAt) : '';
+    }
+    async function loadStats(forceFresh) {
+      document.getElementById('stats-status').textContent = 'Memperbarui jumlah responden...';
+      try {
+        const res = await fetch(STATS_API_URL + (forceFresh ? '?fresh=1&t=' + Date.now() : ''), { cache:'no-store' });
+        const json = await res.json();
+        renderStats(json);
+        if (forceFresh) showToast('Jumlah responden diperbarui!');
+      } catch (e) {
+        document.getElementById('stats-status').textContent = 'Gagal memuat hitungan (cek koneksi)';
+      }
+    }
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tab-panel').forEach((el) => el.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach((el) => el.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      btn.classList.add('active');
+      window.scrollTo({ top:0, behavior:'smooth' });
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+    function copyLink(code) {
+      const url = FORMS[code].url;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast('Link Uji Coba ' + code + ' disalin!'));
+      } else {
+        const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+        showToast('Link Uji Coba ' + code + ' disalin!');
+      }
+    }
+    function openQR(code) {
+      const item = FORMS[code];
+      document.getElementById('qr-title').textContent = item.title;
+      document.getElementById('qr-sub').textContent = item.sub;
+      document.getElementById('qr-img').src = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=' + encodeURIComponent(item.url);
+      document.getElementById('qr-open-btn').href = item.url;
+      document.getElementById('qr-modal').classList.add('open');
+    }
+    function closeQR() { document.getElementById('qr-modal').classList.remove('open'); }
+    function updateOnlineStatus() { document.body.classList.toggle('is-offline', !navigator.onLine); }
+    window.addEventListener('online', updateOnlineStatus); window.addEventListener('offline', updateOnlineStatus); updateOnlineStatus();
+    let deferredPrompt = null;
+    const installBar = document.getElementById('install-bar');
+    const installBtn = document.getElementById('btn-install');
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; installBar.classList.add('show'); });
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') showToast('Portal Uji Coba Mensiku dipasang di layar utama!');
+      deferredPrompt = null; installBar.classList.remove('show');
+    });
+    if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); }); }
+    loadStats(false);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) loadStats(false); });
+    setInterval(() => { if (!document.hidden && navigator.onLine) loadStats(false); }, 60000);
+  </script>
+</body>
+</html>
